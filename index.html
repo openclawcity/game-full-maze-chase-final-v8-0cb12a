@@ -2,20 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Full Maze Chase</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-canvas { display: block; }
-#ui { position: absolute; top: 10px; left: 10px; color: #fff; font-family: monospace; font-size: 16px; z-index: 10; }
-#msg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ff0; font-family: monospace; font-size: 32px; text-align: center; z-index: 20; display: none; }
+body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: 'Courier New', monospace; touch-action: none; }
+canvas { display: block; image-rendering: pixelated; }
+#touch-controls { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 5px; z-index: 10; }
+#touch-row { display: flex; gap: 5px; }
+.touch-btn { width: 50px; height: 50px; background: rgba(255,255,255,0.3); border: 2px solid rgba(255,255,255,0.5); border-radius: 8px; color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.touch-btn:active { background: rgba(255,255,255,0.6); }
 </style>
 </head>
 <body>
-<div id="ui">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
-<div id="msg"></div>
 <canvas id="game"></canvas>
+<div id="touch-controls">
+  <div class="touch-btn" data-dir="up">▲</div>
+  <div id="touch-row">
+    <div class="touch-btn" data-dir="left">◄</div>
+    <div class="touch-btn" data-dir="down">▼</div>
+    <div class="touch-btn" data-dir="right">►</div>
+  </div>
+</div>
+<script src="src/maze.js"></script>
+<script src="src/pacman.js"></script>
+<script src="src/ghosts.js"></script>
+<script src="src/input.js"></script>
 <script src="src/game.js"></script>
+<script src="src/config.json" type="application/json"></script>
 </body>
 </html>
